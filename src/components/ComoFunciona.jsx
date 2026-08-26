@@ -43,18 +43,18 @@ const pasosProfesionales = [
 function Pasos({ titulo, pasos }) {
   return (
     <div>
-      <h3 className="text-center text-xs font-semibold uppercase tracking-wide text-brand-blue sm:text-sm">
+      <h3 className="text-center text-sm font-semibold uppercase tracking-wide text-brand-blue sm:text-base">
         {titulo}
       </h3>
       <div className="mt-2 flex flex-col gap-2">
         {pasos.map((paso) => (
           <div key={paso.numero} className="flex items-start gap-2">
             <span
-              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white ${paso.color}`}
+              className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${paso.color}`}
             >
               {paso.numero}
             </span>
-            <p className="text-xs text-brand-dark sm:text-sm">
+            <p className="text-sm text-brand-dark sm:text-base">
               <span className="font-semibold">{paso.titulo}.</span>{' '}
               <span className="text-brand-dark/70">{paso.descripcion}</span>
             </p>
@@ -69,7 +69,7 @@ function ComoFunciona() {
   return (
     <section className="bg-gray-50 px-6 py-4 sm:py-6">
       <div className="mx-auto max-w-5xl">
-        <h2 className="text-center text-base font-bold text-brand-dark sm:text-xl">
+        <h2 className="text-center text-lg font-bold text-brand-dark sm:text-2xl">
           Cómo funciona
         </h2>
         <div className="mt-3 grid gap-4 sm:grid-cols-2 sm:gap-8">
