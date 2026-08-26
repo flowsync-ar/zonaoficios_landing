@@ -3,22 +3,19 @@ const pasosParticulares = [
     numero: '1',
     color: 'bg-brand-green',
     titulo: 'Buscá el oficio que necesitás',
-    descripcion:
-      'Plomería, electricidad, gas, pintura, albañilería y más, todo en un solo lugar.',
+    descripcion: 'Plomería, electricidad, gas, pintura y más.',
   },
   {
     numero: '2',
     color: 'bg-brand-orange',
     titulo: 'Elegí un profesional cerca tuyo',
-    descripcion:
-      'Mirá quiénes están disponibles en tu zona y elegí el que más te convenga.',
+    descripcion: 'Mirá quién está disponible en tu zona.',
   },
   {
     numero: '3',
     color: 'bg-brand-red',
     titulo: 'Contactalo directo y listo',
-    descripcion:
-      'Te comunicás directamente con el profesional, sin intermediarios.',
+    descripcion: 'Te comunicás sin intermediarios.',
   },
 ]
 
@@ -27,44 +24,39 @@ const pasosProfesionales = [
     numero: '1',
     color: 'bg-brand-green',
     titulo: 'Creá tu perfil profesional',
-    descripcion:
-      'Sumá tu oficio, tu zona de trabajo y mostrá lo que sabés hacer.',
+    descripcion: 'Sumá tu oficio y tu zona de trabajo.',
   },
   {
     numero: '2',
     color: 'bg-brand-orange',
     titulo: 'Recibí solicitudes de tu zona',
-    descripcion:
-      'Los particulares que necesitan tu oficio te encuentran directo, sin intermediarios.',
+    descripcion: 'Los clientes te encuentran directo.',
   },
   {
     numero: '3',
     color: 'bg-brand-red',
     titulo: 'Cerrá el trabajo y sumá reputación',
-    descripcion:
-      'Coordiná el trabajo con el cliente y hacé crecer tu reputación en la plataforma.',
+    descripcion: 'Coordiná y hacé crecer tu reputación.',
   },
 ]
 
 function Pasos({ titulo, pasos }) {
   return (
     <div>
-      <h3 className="text-center text-lg font-semibold text-brand-blue">
+      <h3 className="text-center text-xs font-semibold uppercase tracking-wide text-brand-blue sm:text-sm">
         {titulo}
       </h3>
-      <div className="mt-8 flex flex-col gap-8">
+      <div className="mt-2 flex flex-col gap-2">
         {pasos.map((paso) => (
-          <div key={paso.numero} className="flex flex-col items-center text-center">
+          <div key={paso.numero} className="flex items-start gap-2">
             <span
-              className={`flex h-12 w-12 items-center justify-center rounded-full text-lg font-bold text-white ${paso.color}`}
+              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white ${paso.color}`}
             >
               {paso.numero}
             </span>
-            <h4 className="mt-4 text-lg font-semibold text-brand-dark">
-              {paso.titulo}
-            </h4>
-            <p className="mt-2 text-sm text-brand-dark/70">
-              {paso.descripcion}
+            <p className="text-xs text-brand-dark sm:text-sm">
+              <span className="font-semibold">{paso.titulo}.</span>{' '}
+              <span className="text-brand-dark/70">{paso.descripcion}</span>
             </p>
           </div>
         ))}
@@ -75,12 +67,12 @@ function Pasos({ titulo, pasos }) {
 
 function ComoFunciona() {
   return (
-    <section className="bg-gray-50 px-6 py-16 sm:py-24">
+    <section className="bg-gray-50 px-6 py-4 sm:py-6">
       <div className="mx-auto max-w-5xl">
-        <h2 className="text-center text-2xl font-bold text-brand-dark sm:text-3xl">
+        <h2 className="text-center text-base font-bold text-brand-dark sm:text-xl">
           Cómo funciona
         </h2>
-        <div className="mt-12 grid gap-16 sm:grid-cols-2 sm:gap-8">
+        <div className="mt-3 grid gap-4 sm:grid-cols-2 sm:gap-8">
           <Pasos titulo="Si buscás un profesional" pasos={pasosParticulares} />
           <Pasos titulo="Si sos profesional" pasos={pasosProfesionales} />
         </div>
