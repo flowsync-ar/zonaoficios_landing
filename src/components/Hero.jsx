@@ -3,7 +3,7 @@ import StoreButtons from './StoreButtons'
 function Thumb({ src, alt, className = '' }) {
   return (
     <div
-      className={`hidden aspect-[9/19] w-28 shrink-0 overflow-hidden rounded-[1.5rem] shadow-lg ring-1 ring-black/10 md:block lg:w-32 ${className}`}
+      className={`mt-6 hidden aspect-[9/19] w-36 shrink-0 overflow-hidden rounded-[1.5rem] shadow-lg ring-1 ring-black/10 md:block lg:w-44 ${className}`}
     >
       <img src={src} alt={alt} className="h-full w-full object-cover" />
     </div>
@@ -13,7 +13,7 @@ function Thumb({ src, alt, className = '' }) {
 function Hero() {
   return (
     <section className="px-6 pt-6 pb-4 sm:pt-8 sm:pb-6">
-      <div className="mx-auto flex max-w-5xl items-center justify-center gap-6 lg:gap-10">
+      <div className="mx-auto flex max-w-5xl items-start justify-center gap-6 lg:gap-10">
         <Thumb src="/screenshot-particular.png" alt="Pantalla de zonaoficios para particulares" />
 
         <div className="flex max-w-3xl flex-col items-center text-center">
