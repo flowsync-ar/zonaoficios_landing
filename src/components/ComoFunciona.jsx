@@ -54,7 +54,7 @@ function Pasos({ titulo, pasos }) {
             >
               {paso.numero}
             </span>
-            <p className="text-sm text-brand-dark sm:text-base">
+            <p className="min-w-0 text-sm text-brand-dark sm:text-base">
               <span className="font-semibold">{paso.titulo}.</span>{' '}
               <span className="text-brand-dark/70">{paso.descripcion}</span>
             </p>
