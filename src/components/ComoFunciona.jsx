@@ -1,4 +1,4 @@
-const pasos = [
+const pasosParticulares = [
   {
     numero: '1',
     color: 'bg-brand-green',
@@ -22,6 +22,57 @@ const pasos = [
   },
 ]
 
+const pasosProfesionales = [
+  {
+    numero: '1',
+    color: 'bg-brand-green',
+    titulo: 'Creá tu perfil profesional',
+    descripcion:
+      'Sumá tu oficio, tu zona de trabajo y mostrá lo que sabés hacer.',
+  },
+  {
+    numero: '2',
+    color: 'bg-brand-orange',
+    titulo: 'Recibí solicitudes de tu zona',
+    descripcion:
+      'Los particulares que necesitan tu oficio te encuentran directo, sin intermediarios.',
+  },
+  {
+    numero: '3',
+    color: 'bg-brand-red',
+    titulo: 'Cerrá el trabajo y sumá reputación',
+    descripcion:
+      'Coordiná el trabajo con el cliente y hacé crecer tu reputación en la plataforma.',
+  },
+]
+
+function Pasos({ titulo, pasos }) {
+  return (
+    <div>
+      <h3 className="text-center text-lg font-semibold text-brand-blue">
+        {titulo}
+      </h3>
+      <div className="mt-8 flex flex-col gap-8">
+        {pasos.map((paso) => (
+          <div key={paso.numero} className="flex flex-col items-center text-center">
+            <span
+              className={`flex h-12 w-12 items-center justify-center rounded-full text-lg font-bold text-white ${paso.color}`}
+            >
+              {paso.numero}
+            </span>
+            <h4 className="mt-4 text-lg font-semibold text-brand-dark">
+              {paso.titulo}
+            </h4>
+            <p className="mt-2 text-sm text-brand-dark/70">
+              {paso.descripcion}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function ComoFunciona() {
   return (
     <section className="bg-gray-50 px-6 py-16 sm:py-24">
@@ -29,22 +80,9 @@ function ComoFunciona() {
         <h2 className="text-center text-2xl font-bold text-brand-dark sm:text-3xl">
           Cómo funciona
         </h2>
-        <div className="mt-12 grid gap-8 sm:grid-cols-3">
-          {pasos.map((paso) => (
-            <div key={paso.numero} className="flex flex-col items-center text-center">
-              <span
-                className={`flex h-12 w-12 items-center justify-center rounded-full text-lg font-bold text-white ${paso.color}`}
-              >
-                {paso.numero}
-              </span>
-              <h3 className="mt-4 text-lg font-semibold text-brand-dark">
-                {paso.titulo}
-              </h3>
-              <p className="mt-2 text-sm text-brand-dark/70">
-                {paso.descripcion}
-              </p>
-            </div>
-          ))}
+        <div className="mt-12 grid gap-16 sm:grid-cols-2 sm:gap-8">
+          <Pasos titulo="Si buscás un profesional" pasos={pasosParticulares} />
+          <Pasos titulo="Si sos profesional" pasos={pasosProfesionales} />
         </div>
       </div>
     </section>

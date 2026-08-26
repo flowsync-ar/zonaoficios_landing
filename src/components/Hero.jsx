@@ -7,7 +7,7 @@ function Hero() {
         <img
           src="/logo.png"
           alt="zonaoficios"
-          className="mb-8 h-auto w-full max-w-xs sm:max-w-sm"
+          className="mb-8 h-auto w-full max-w-md sm:max-w-lg"
         />
         <p className="text-lg font-semibold text-brand-blue sm:text-xl">
           Encontrá al profesional que necesitás
